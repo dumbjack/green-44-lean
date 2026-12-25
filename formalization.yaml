@@ -1,0 +1,72 @@
+version: "v0.4"
+
+project:
+  name: "Ben Green's Open Problem 44 (less_than_sqrt Variant): Large Sieve Bound"
+  description: >-
+    Unconditional Lean 4.36.0 formalization of the `less_than_sqrt` variant of
+    Ben Green's Open Problem 44: given 1000 distinct primes p_0 < ... < p_999 < √N
+    and subsets A_i ⊆ ZMod (p_i) of size ⌊p_i / 2⌋, the number of integers in
+    [1, N] avoiding every residue class in A_i is at most N / 10, matching
+    Green44.green_44.variants.less_than_sqrt in google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N36", "11N35"]
+
+sources:
+  - title: "Ben Green's Open Problems (Problem 44)"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "preprint"
+    relationship: background
+    note: "Problem 44 and its affirmative resolution via the large sieve when all primes are less than √N."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/44.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/GreensOpenProblems/44.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors Green44.green_44.variants.less_than_sqrt verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves Green44.green_44.variants.less_than_sqrt using a
+    self-contained Gallagher Sobolev form of the large sieve on Farey fractions
+    a / p_i (1 ≤ a < p_i). Does not address the main conjecture green_44.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize an elementary Gallagher Sobolev large-sieve proof of Green44.green_44.variants.less_than_sqrt in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None for green_44.variants.less_than_sqrt; mirrors the theorem statement verbatim from FormalConjectures/GreensOpenProblems/44.lean."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry in Solution, and only the three standard Lean axioms."
+
+alignment:
+  namespace: Green44
+  statements:
+    - source: "Formal Conjectures Green44.green_44.variants.less_than_sqrt"
+      lean: "Green44.green_44.variants.less_than_sqrt"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "Ben Green, Patrick X. Gallagher, Formal Conjectures authors, Lean and Mathlib contributors."
