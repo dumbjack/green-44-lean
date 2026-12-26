@@ -33,3 +33,7 @@ The proof in `Solution.lean` is self-contained and uses Gallagher's Sobolev form
 ## License
 
 Apache-2.0
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.
